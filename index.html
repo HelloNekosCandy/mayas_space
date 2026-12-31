@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="https://pixelsafari.neocities.org/favicon/nature/star/star71.gif">
+  <title>Maya's Space</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+    body {
+      margin: 0;
+      padding: 20px 10px;
+      background-color: #4a0e32;
+      background-image: url("https://64.media.tumblr.com/1061954fcd7cb725dae4b956662e45f2/tumblr_inline_mqgbzfONSi1qz4rgp.gif");
+      font-family: "Times New Roman", Times, serif;
+      font-size: 18px;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #ffd6ea;
+      color: #4a0e32;
+      border: 6px ridge #ff69b4;
+      overflow-wrap: break-word;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Comic Sans MS", "Comic Neue", cursive;
+    }
+
+    h1 {
+      text-align: left;
+      font-size: 48px;
+      line-height: 1.2;
+
+      background-image: linear-gradient(to bottom,
+        #fff 0%,
+        #fff 25%,
+        #ffc4e1 50%,
+        #ff2e9a 50%,
+        #e0107a 100%
+      );
+      background-size: 100% 1.2em;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+
+      filter:
+        drop-shadow(1px 1px 0 #9c1458) 
+        drop-shadow(1px 1px 0 #9c1458) 
+        drop-shadow(1px 1px 0 #8a104d) 
+        drop-shadow(1px 1px 0 #8a104d) 
+        drop-shadow(1px 1px 0 #6b0f45) 
+        drop-shadow(1px 1px 0 #6b0f45);
+    }
+
+    h2 {
+      color: #c2186a;
+      border-bottom: 4px groove #ff9ed2;
+    }
+
+    h3 {
+      color: #9c1458;
+    }
+
+    a {
+      color: #d6006f;
+    }
+
+    a:visited {
+      color: #8e24aa;
+    }
+
+    a:hover {
+      background: #ff2e9a;
+      color: #fff;
+    }
+
+    hr {
+      height: 6px;
+      border: 0;
+      background: linear-gradient(90deg, #ff2e9a, #ffb6d9, #fff, #ffb6d9, #ff2e9a);
+    }
+
+    table {
+      border: 4px outset #ff9ed2;
+      margin: 0 auto;
+      background: #fff0f7;
+    }
+
+    th,
+    td {
+      border: 2px inset #ff9ed2;
+      padding: 6px 12px;
+    }
+
+    th {
+      background: #d6006f;
+      color: #fff;
+    }
+
+    pre {
+      background: #fff;
+      color: #9c1458;
+      margin: 20px 6px;
+      padding: 12px;
+      overflow-x: auto;
+      box-shadow:
+        -6px 0 0 #ff69b4,
+        6px 0 0 #ff69b4,
+        0 -6px 0 #ff69b4,
+        0 6px 0 #ff69b4;
+    }
+
+    code {
+      font-family: 'VT323', monospace;
+      font-size: 1.2em;
+    }
+
+    blockquote {
+      background: #fff0f7;
+      border: 2px dashed #ff2e9a;
+      margin: 16px 0;
+      padding: 0 16px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    blink {
+      animation: piscar 1s steps(1) infinite;
+    }
+
+    @keyframes piscar {
+      50% {
+        visibility: hidden;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main id="conteudo">Espere um tiquinho...</main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script>
+    const conteudo = document.getElementById('conteudo');
+
+    async function carregar() {
+      const file = new URLSearchParams(location.search).get('file') || 'index.md';
+
+      try {
+        const url = new URL(file, location.href);
+
+        if (url.origin !== location.origin || !url.pathname.endsWith('.md')) {
+          throw new Error('Apenas markdown, e que seja meu :(');
+        }
+
+        const resposta = await fetch(url, { mode: 'same-origin', cache: 'no-store'});
+        if (!resposta.ok) {
+          throw new Error(`Erro: ${resposta.status}`);
+        }
+
+        const texto = await resposta.text();
+        conteudo.innerHTML = DOMPurify.sanitize(marked.parse(texto));
+      } catch (erro) {
+        conteudo.textContent = `Não consegui abrir "${file}": ${erro.message}`;
+      }
+    }
+
+    carregar();
+  </script>
+</body>
+
+</html>

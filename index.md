@@ -9,9 +9,11 @@ Por enquanto fiz um site que renderiza minhas anotações escritas em markdown c
 *Aviso: Ainda estou organizando as coisa por aqui, agorinha ajeito a área dos meus posts :\)*
 
 Inclusive, aqui está alguns links das minhas redes:
-[Instragram](https://www.instagram.com/_nekomochi_06_/)
-[X](https://x.com/_NekoMochi_06_)
-[Bliish.space](https://bliish.space/u/nekomochi-2006)
+- [Instragram](https://www.instagram.com/_nekomochi_06_/)
+- [X](https://x.com/_NekoMochi_06_)
+- [Bliish.space](https://bliish.space/u/nekomochi-2006)
+
+---
 
 ![Direitos trans já!!](https://cyber.dabamos.de/88x31/transnow2.gif) ![Trans seu gênero](https://cyber.dabamos.de/88x31/tyg.gif) ![Meu servidor roda Debian!](https://cyber.dabamos.de/88x31/debian.gif) ![Eu uso Firefox](https://cyber.dabamos.de/88x31/firefox2.gif) ![É o que quero usar no meu projeto :D](https://cyber.dabamos.de/88x31/sdl.gif) ![Sou assexual, prefiro bolo!](https://cyber.dabamos.de/88x31/asexuals_now.gif) ![LGBT](https://cyber.dabamos.de/88x31/button25.gif) ![Eu amo o Tux](https://pixelsafari.neocities.org/buttons/1linux.gif) ![Aceita uma coquinha gelada?](https://pixelsafari.neocities.org/buttons/2coke.gif)
 
